@@ -1,13 +1,15 @@
 <p align="center">
   <a href="https://prep-pilot.pages.dev/">
-    <img src="https://prep-pilot.pages.dev/brand/preppilot-3d-mark.png" alt="PrepPilot logo" width="96">
+    <img src="https://prep-pilot.pages.dev/brand/preppilot-3d-mark.png" alt="PrepPilot logo" width="88">
   </a>
 </p>
 
 <h1 align="center">PrepPilot 1.0</h1>
 <p align="center"><strong>Prepare with structure. Practice with purpose.</strong></p>
 <p align="center">
-  <a href="https://prep-pilot.pages.dev/"><strong>Open PrepPilot</strong></a>
+  <a href="https://prep-pilot.pages.dev/"><strong>Open the live app</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/saikiranavvaru/PrepPilot/issues/new?template=source-access.yml">Request source access</a>
   &nbsp; · &nbsp;
   <a href="https://github.com/saikiranavvaru">Project owner</a>
 </p>
@@ -21,62 +23,80 @@
   <img alt="Cloudflare Pages" src="https://img.shields.io/badge/Cloudflare-Pages-F38020?logo=cloudflare&logoColor=white">
 </p>
 
-PrepPilot is an AI-powered interview preparation platform that brings structured learning, technical practice, and progress tracking into one focused workspace.
+PrepPilot is an AI-assisted interview preparation platform that brings structured learning, technical practice, resume management, and progress tracking into one focused workspace.
+
+## At a glance
+
+| | |
+|---|---|
+| **Product** | PrepPilot 1.0 |
+| **Live application** | [prep-pilot.pages.dev](https://prep-pilot.pages.dev/) |
+| **Audience** | Engineering students, graduates, and early-career developers |
+| **Code** | Kept in a separate private source repository; this repository contains presentation materials only |
 
 ## The problem
 
-Interview preparation often gets scattered across notes, question banks, mock interviews, and progress spreadsheets. PrepPilot helps learners follow a learning track, practice technical topics, review feedback, and see what to work on next.
+Interview preparation can become scattered across notes, question banks, mock interviews, and progress spreadsheets. PrepPilot gives learners one place to follow a track, practice technical topics, review feedback, and see their progress.
 
-## Who it is for
+## What you can do
 
-- Engineering students preparing for technical interviews
-- Graduates and early-career software developers
-- Self-directed learners building confidence across engineering topics
+- **Follow learning tracks** with focused engineering topics and guides.
+- **Practice with assessments** and review completed sessions and results.
+- **Get AI-assisted answer feedback** through the interview evaluation flow.
+- **Manage your resume** through authenticated personal features.
+- **Track progress** across practice history, scores, and topic mastery.
+- **Sign in** with email/password or Google; personal data and actions are protected by an authenticated session.
 
-## Product features
+## How it fits together
 
-- **Learning tracks and topic guides** — explore focused engineering subjects and explanations.
-- **Technical assessments** — practice with structured sessions and review completed results.
-- **AI-assisted interview evaluation** — get Gemini-powered scoring and actionable feedback on written answers.
-- **Resume management** — upload and manage a personal resume through authenticated application features.
-- **Progress tracking** — review scores, practice history, topic mastery, and learning activity.
-- **Authentication** — use email/password or Google sign-in; personal features require an authenticated session.
+```mermaid
+flowchart LR
+  Browser[React web client] -->|HTTP(S) JSON API| API[Express API on Render]
+  API --> DB[(PostgreSQL on Neon)]
+  API --> R2[Private Cloudflare R2]
+  API --> Gemini[Google Gemini]
+  API --> Brevo[Brevo transactional email]
+  Browser --> GIS[Google Identity Services]
+```
 
-## Technology stack
+The browser application is hosted on Cloudflare Pages. Its API is a versioned Express service. PostgreSQL stores application records, while private R2 objects hold uploaded files. Google Identity Services, Gemini, and Brevo support sign-in, AI feedback, and transactional email flows.
+
+## Technology
 
 | Layer | Technologies |
 |---|---|
 | Web client | React 19, React Router, Vite, Tailwind CSS |
-| API | Node.js 22+, Express 5, versioned JSON REST API |
-| Data | PostgreSQL |
-| File storage | Cloudflare R2 |
-| Identity and email | Google Identity Services, JWT sessions, Brevo |
-| AI evaluation | Google Gemini |
-| Hosting | Cloudflare Pages (web), Render (API), Neon (PostgreSQL) |
+| API | Node.js 22+, Express 5, REST/JSON |
+| Database | PostgreSQL (Neon) |
+| Object storage | Private Cloudflare R2 |
+| Identity | Google Identity Services, JWT sessions |
+| Integrations | Google Gemini, Brevo |
+| Hosting | Cloudflare Pages (web), Render (API) |
 
-## Architecture overview
+## Product tour
 
-1. The learner opens the React application on Cloudflare Pages.
-2. The client sends HTTPS JSON requests to the versioned Express API on Render.
-3. The API reads and writes application data in PostgreSQL managed with Neon.
-4. Private resume and question-bank objects are stored in Cloudflare R2.
-5. Google Identity Services, Gemini, and Brevo provide sign-in, AI evaluation, and transactional email integrations.
+- [Open PrepPilot](https://prep-pilot.pages.dev/)
+- [View the project owner profile](https://github.com/saikiranavvaru)
 
-## Screenshots
+No account-safe product screenshot set is published in this showcase yet. The linked application is the current product demonstration.
 
-This showcase does not yet include account-safe product screenshots. Visit the [live application](https://prep-pilot.pages.dev/) to see PrepPilot.
+## Request source-code access
 
-## Future roadmap
+Developers, researchers, and potential collaborators may [submit a request for consideration](https://github.com/saikiranavvaru/PrepPilot/issues/new?template=source-access.yml). Requests are reviewed manually; submitting a request does not grant access.
 
-Potential next steps include:
+GitHub issues are public. Do not include credentials, private user data, or other sensitive information. Read the [source access and approval guide](docs/SOURCE_ACCESS.md) for how access is evaluated and why no access is granted automatically.
 
-- Add more guided topic tracks and practice material
-- Expand progress insights and personalized study recommendations
-- Continue improving accessibility and mobile usability
-- Broaden automated coverage for external integrations
+## Roadmap
 
-## Project ownership and credits
+Potential future directions:
 
-PrepPilot is created and maintained by [Sai Kiran Avvaru](https://github.com/saikiranavvaru).
+- Add more guided learning tracks and practice material.
+- Expand progress insights and study recommendations.
+- Continue improving accessibility and mobile usability.
+- Broaden automated coverage for external integrations.
 
-This public repository contains product presentation materials only. The application source code is maintained separately in a private repository and is not included here. Product names, logos, and third-party marks belong to their respective owners.
+## Ownership and credits
+
+Created and maintained by [Sai Kiran Avvaru](https://github.com/saikiranavvaru). Product names, logos, and third-party marks belong to their respective owners.
+
+The actual application source is maintained privately. This public repository is for the PrepPilot product presentation and source-access requests; it does not contain the application code.
