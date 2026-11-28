@@ -1,0 +1,56 @@
+name: PrepPilot source-code access request
+description: Request manual consideration for read-only source access or collaboration
+title: "[Source access]: "
+labels:
+  - source-access-request
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Requests are reviewed manually and do not grant access automatically. This issue is public. Do not include passwords, API keys, private user data, or sensitive contact details.
+  - type: input
+    id: github-username
+    attributes:
+      label: GitHub username
+      description: The account that would need access if the request is approved.
+      placeholder: your-github-username
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: The name you would like us to use when reviewing your request.
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Purpose
+      description: Why are you requesting access to the source code?
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: intended-usage
+    attributes:
+      label: Intended usage
+      description: Explain how you intend to use or study the code.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Collaboration or research proposal
+      description: Describe any collaboration, research, or learning proposal.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: additional-information
+    attributes:
+      label: Additional information
+      description: Share any relevant context. Do not include sensitive information.
+    validations:
+      required: false
