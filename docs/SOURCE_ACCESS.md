@@ -16,7 +16,7 @@ Requests and issue comments are public. Applicants should not include secrets, p
 
 The source repository is currently a private repository owned by a personal GitHub account. GitHub's documented personal-repository collaborator model grants collaborators read and write access; it does not offer read-only collaborator access. Therefore, do not invite a requester to this personal private repository when the requirement is view/download without write access.
 
-GitHub documents a **Read** role for repositories owned by an organization. The account currently has no organization. A future read-only sharing setup requires the owner to choose an organization, review transfer effects on open pull requests, deployment connections, secrets, and repository settings, and approve any repository transfer before it happens. No organization was created and no source access has been granted.
+GitHub documents this limitation for [personal-account repositories](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository) and documents a **Read** role for [organization repositories](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization). The account currently has no organization. A future read-only sharing setup requires the owner to choose an organization, review transfer effects on open pull requests, deployment connections, secrets, and repository settings, and approve any repository transfer before it happens. No organization was created and no source access has been granted.
 
 ## Owner approval steps
 
