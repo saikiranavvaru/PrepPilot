@@ -1,15 +1,13 @@
 <p align="center">
-  <a href="https://prep-pilot-bice-three.vercel.app">
-    <img src="https://prep-pilot-bice-three.vercel.app/brand/preppilot-3d-mark.png" alt="PrepPilot logo" width="96">
+  <a href="https://prep-pilot.pages.dev/">
+    <img src="https://prep-pilot.pages.dev/brand/preppilot-3d-mark.png" alt="PrepPilot logo" width="96">
   </a>
 </p>
 
 <h1 align="center">PrepPilot 1.0</h1>
-
 <p align="center"><strong>Prepare with structure. Practice with purpose.</strong></p>
-
 <p align="center">
-  <a href="https://prep-pilot-bice-three.vercel.app"><strong>Open PrepPilot</strong></a>
+  <a href="https://prep-pilot.pages.dev/"><strong>Open PrepPilot</strong></a>
   &nbsp; · &nbsp;
   <a href="https://github.com/saikiranavvaru">Project owner</a>
 </p>
@@ -20,30 +18,31 @@
   <img alt="Node.js" src="https://img.shields.io/badge/Node.js-22%2B-43853D?logo=node.js&logoColor=white">
   <img alt="Express" src="https://img.shields.io/badge/Express-5-222222?logo=express&logoColor=white">
   <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white">
+  <img alt="Cloudflare Pages" src="https://img.shields.io/badge/Cloudflare-Pages-F38020?logo=cloudflare&logoColor=white">
 </p>
 
 PrepPilot is an AI-powered interview preparation platform that brings structured learning, technical practice, and progress tracking into one focused workspace.
 
 ## The problem
 
-Interview preparation can become scattered across notes, question banks, mock interviews, and progress spreadsheets. PrepPilot gives learners one place to follow a learning track, practice technical topics, review feedback, and see where to focus next.
+Interview preparation often gets scattered across notes, question banks, mock interviews, and progress spreadsheets. PrepPilot helps learners follow a learning track, practice technical topics, review feedback, and see what to work on next.
 
 ## Who it is for
 
-- Students preparing for technical interviews
-- Graduates and early-career software engineers
+- Engineering students preparing for technical interviews
+- Graduates and early-career software developers
 - Self-directed learners building confidence across engineering topics
 
-## What you can do
+## Product features
 
-- **Learn by track:** Explore engineering learning tracks and topic guides.
-- **Practice with assessments:** Work through focused technical assessments and review completed sessions.
-- **Get AI-assisted feedback:** Submit written answers for Gemini-powered scoring and actionable feedback.
-- **Prepare with your resume:** Upload and manage a personal resume in the application.
-- **Track progress:** Review practice history, scores, topic mastery, and learning activity.
-- **Sign in securely:** Use email-based authentication or Google sign-in; account routes and personal features require an authenticated session.
+- **Learning tracks and topic guides** — explore focused engineering subjects and explanations.
+- **Technical assessments** — practice with structured sessions and review completed results.
+- **AI-assisted interview evaluation** — get Gemini-powered scoring and actionable feedback on written answers.
+- **Resume management** — upload and manage a personal resume through authenticated application features.
+- **Progress tracking** — review scores, practice history, topic mastery, and learning activity.
+- **Authentication** — use email/password or Google sign-in; personal features require an authenticated session.
 
-## Technology
+## Technology stack
 
 | Layer | Technologies |
 |---|---|
@@ -51,33 +50,33 @@ Interview preparation can become scattered across notes, question banks, mock in
 | API | Node.js 22+, Express 5, versioned JSON REST API |
 | Data | PostgreSQL |
 | File storage | Cloudflare R2 |
-| Identity and email | Google Identity Services, JWT sessions, Brevo transactional email |
+| Identity and email | Google Identity Services, JWT sessions, Brevo |
 | AI evaluation | Google Gemini |
-| Hosting | Vercel (web), Render (API), Neon (PostgreSQL) |
+| Hosting | Cloudflare Pages (web), Render (API), Neon (PostgreSQL) |
 
-## Architecture
+## Architecture overview
 
-- The learner uses a React web client hosted on Vercel.
-- The client sends HTTPS JSON requests to the versioned Express REST API hosted on Render.
-- The API stores application data in PostgreSQL managed with Neon.
-- Resume files are stored in Cloudflare R2.
-- Google Identity Services supports sign-in; the API uses Gemini for answer evaluation and Brevo for transactional email.
+1. The learner opens the React application on Cloudflare Pages.
+2. The client sends HTTPS JSON requests to the versioned Express API on Render.
+3. The API reads and writes application data in PostgreSQL managed with Neon.
+4. Private resume and question-bank objects are stored in Cloudflare R2.
+5. Google Identity Services, Gemini, and Brevo provide sign-in, AI evaluation, and transactional email integrations.
 
 ## Screenshots
 
-The public showcase does not yet include account-safe product screenshots. Visit the [live application](https://prep-pilot-bice-three.vercel.app) to see PrepPilot.
+This showcase does not yet include account-safe product screenshots. Visit the [live application](https://prep-pilot.pages.dev/) to see PrepPilot.
 
-## Roadmap
+## Future roadmap
 
-Ideas for future iterations:
+Potential next steps include:
 
 - Add more guided topic tracks and practice material
 - Expand progress insights and personalized study recommendations
 - Continue improving accessibility and mobile usability
 - Broaden automated coverage for external integrations
 
-## Project ownership
+## Project ownership and credits
 
 PrepPilot is created and maintained by [Sai Kiran Avvaru](https://github.com/saikiranavvaru).
 
-This repository is a public product showcase. The application source code is maintained separately and is not included here. Product names, logos, and third-party marks belong to their respective owners.
+This public repository contains product presentation materials only. The application source code is maintained separately in a private repository and is not included here. Product names, logos, and third-party marks belong to their respective owners.
