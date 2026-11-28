@@ -51,7 +51,7 @@ Interview preparation can become scattered across notes, question banks, mock in
 
 ```mermaid
 flowchart LR
-  Browser[React web client] -->|HTTP(S) JSON API| API[Express API on Render]
+  Browser[React web client] -->|JSON API over HTTPS| API[Express API on Render]
   API --> DB[(PostgreSQL on Neon)]
   API --> R2[Private Cloudflare R2]
   API --> Gemini[Google Gemini]
